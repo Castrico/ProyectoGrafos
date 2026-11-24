@@ -20,6 +20,15 @@ equipo (`docs/PLAN_EQUIPO.md`) secciones 4 y 6. Ante una contradicción, manda e
 | Números | Enteros o reales JSON. `true`/`false` **no** cuentan como número aunque Python trate `bool` como `int`. `NaN`, `Infinity` y `-Infinity` se rechazan (ver nota de implementación en §9). |
 | Unidades | Tiempo en **segundos (s)**. Distancias y coordenadas en una única **unidad de distancia (u)** compartida por G_E, G_M, radios de vigilancia y alcances de combate. Velocidades en **u/s**. Dinero en **unidades monetarias** enteras. |
 | Plano | G_E y G_M comparten el mismo sistema de coordenadas (sección 3), pero no hay aristas entre ellos. |
+| IDs generados por el código | Prefijo + guion + número de **3 dígitos rellenado con ceros**: soldados `S-001`, `S-002`…; tanques `TQ-001`, camiones `CA-001`, robots `RB-001`. |
+
+> **Por qué rellenar con ceros.** Los desempates "por identificador" del enunciado (objetivo de
+> infantería y francotirador, sección 5) comparan cadenas. Sin relleno, `"TQ-10" < "TQ-2"` y
+> `"S-10" < "S-2"`, así que la máquina 10 se atacaría antes que la 2. Con 3 dígitos el orden de
+> cadenas coincide con el orden numérico hasta 999 elementos por prefijo, mucho más de lo que tendrá
+> un escenario. Los IDs que escribe el usuario en el JSON (vértices, aristas, helicópteros) son
+> libres; se recomienda el mismo criterio (`T01`, `T02`… en vez de `T1`…`T10`) para que los
+> desempates de MST y torres coincidan con lo que el usuario espera.
 
 > **⚠ Advertencia de escala.** Los alcances base del enunciado son constantes: **5 u**
 > (infantería), **15 u** (artillero) y **20 u** (francotirador), en la **misma unidad que las
@@ -135,8 +144,9 @@ de `entrada` a `salida`.
 | `robots` | entero | ≥ 0 |
 
 La suma debe ser al menos 1 (ver ❓ I-7). Resistencia y recompensa de cada tipo son **constantes**
-(§6). Cada máquina recibe una identidad propia al cargar (propuesta: `TQ-1`, `CA-1`, `RB-1`…, en
-ese orden; la asigna el código, no el JSON).
+(§6). Cada máquina recibe una identidad propia al cargar: `TQ-001`, `TQ-002`…, luego `CA-001`…,
+luego `RB-001`…, con números de 3 dígitos rellenados con ceros (ver §0). La asigna el código, no el
+JSON.
 
 ---
 
@@ -479,3 +489,4 @@ cambia en este contrato según la respuesta.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-11-24 | Borrador inicial | Yeferson |
+| 2026-11-24 | IDs generados con 3 dígitos rellenados con ceros (§0, §3) | Yeferson |
