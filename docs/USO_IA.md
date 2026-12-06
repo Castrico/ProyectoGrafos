@@ -1,0 +1,33 @@
+# Reporte de uso de inteligencia artificial
+
+La sección 14 del enunciado exige un reporte de uso de inteligencia artificial dentro del manual
+técnico. Este archivo se lleva al día, tarea por tarea, y al final se integra al manual.
+
+## Herramientas utilizadas
+
+| Integrante | Herramienta | Para qué se usó en general |
+|---|---|---|
+| Yeferson Castro | Claude Code (asistente de programación) | Borradores de documentación, código y pruebas de sus tareas; explicación de algoritmos |
+| Samuel | _(completar)_ | _(completar)_ |
+
+## Reglas que seguimos
+
+1. Todo lo que produce la IA se revisa antes del commit: primero las pruebas, luego la
+   implementación, y cada función se explica con un ejemplo concreto de valores.
+2. Las pruebas las ejecuta el integrante (`python -m unittest discover -s tests -v`) y guarda la
+   salida.
+3. Las decisiones de diseño las toma el equipo; la IA solo propone.
+4. Cada integrante responde por su código en la sustentación, lo haya escrito o no con ayuda.
+
+## Registro por tarea
+
+Una fila por sesión de trabajo o por tarea. "Qué revisé o corregí" es lo más importante: describe
+qué cambiaste, rechazaste o verificaste tú.
+
+| Fecha | Integrante | Tarea | Herramienta | Qué hizo la IA | Qué revisé o corregí | Pruebas / verificación |
+|---|---|---|---|---|---|---|
+| 2026-11-24 | Yeferson | A1 (propuesta) | Claude Code | Propuso la estructura de carpetas, `requirements.txt`, README y esta plantilla; transcribió el plan del equipo a `docs/PLAN_EQUIPO.md` | _(completar: p. ej. fijé `pygame>=2.6`, pedí ramas por tarea)_ | Revisión manual de archivos |
+
+<!-- Plantilla para nuevas filas:
+| AAAA-MM-DD | Nombre | ID tarea | Herramienta | Qué hizo la IA | Qué revisé o corregí | Pruebas / verificación |
+-->
