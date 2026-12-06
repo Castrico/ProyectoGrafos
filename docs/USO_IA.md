@@ -27,6 +27,7 @@ qué cambiaste, rechazaste o verificaste tú.
 | Fecha | Integrante | Tarea | Herramienta | Qué hizo la IA | Qué revisé o corregí | Pruebas / verificación |
 |---|---|---|---|---|---|---|
 | 2026-11-24 | Yeferson | A1 (propuesta) | Claude Code | Propuso la estructura de carpetas, `requirements.txt`, README y esta plantilla; transcribió el plan del equipo a `docs/PLAN_EQUIPO.md` | _(completar: p. ej. fijé `pygame>=2.6`, pedí ramas por tarea)_ | Revisión manual de archivos |
+| 2026-11-24 | Yeferson | A3 (borrador) | Claude Code | Redactó el borrador de `docs/CONTRATO_JSON.md`: esquema, constantes, ejemplo, tabla de errores, regla de carga atómica y preguntas abiertas | _(completar: p. ej. decidí que 300 s, tablas de unidades/convoy y capacidad 3 son constantes en código)_ | Ejemplo del contrato verificado como JSON válido; revisión con Samuel _(pendiente)_ |
 
 <!-- Plantilla para nuevas filas:
 | AAAA-MM-DD | Nombre | ID tarea | Herramienta | Qué hizo la IA | Qué revisé o corregí | Pruebas / verificación |
