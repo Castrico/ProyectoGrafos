@@ -27,7 +27,6 @@ qué cambiaste, rechazaste o verificaste tú.
 | Fecha | Integrante | Tarea | Herramienta | Qué hizo la IA | Qué revisé o corregí | Pruebas / verificación |
 |---|---|---|---|---|---|---|
 | 2026-11-24 | Yeferson | A1 (propuesta) | Claude Code | Propuso la estructura de carpetas, `requirements.txt`, README y esta plantilla; transcribió el plan del equipo a `docs/PLAN_EQUIPO.md` | _(completar: p. ej. fijé `pygame>=2.6`, pedí ramas por tarea)_ | Revisión manual de archivos |
-
 | 2026-12-06 | Samuel | A2, A4, B1, B2, B4, C1–C5 | Claude Code | Propuso estructuras (MinHeap, Cola, UnionFind), Grafo con listas de adyacencia, BFS, Dijkstra, peligro w(e), convoy, combate, puentes, motor de simulación, pruebas y `docs/MANUAL_TECNICO_SAMUEL.md` | _(completar: qué revisé, qué cambié, qué ejemplos verifiqué a mano)_ | `python -m unittest discover -s tests -v` |
 
 <!-- Plantilla para nuevas filas:
