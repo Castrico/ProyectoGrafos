@@ -323,6 +323,12 @@ class _Validador:
         self.rango(p, "paso_combate", ruta, lambda v: v > 0,
                    "PASO_COMBATE_NO_POSITIVO",
                    f"paso_combate debe ser positivo; se recibió {g('paso_combate')!r}.")
+        # A soldier attacks at most once per combat update and the fastest one attacks once
+        # per second, so a step above 1 s would silently lose attacks.
+        self.rango(p, "paso_combate", ruta, lambda v: v <= 1,
+                   "PASO_COMBATE_MAYOR_A_1",
+                   f"paso_combate no puede superar 1 s (la frecuencia máxima es 1 ataque/s); "
+                   f"se recibió {g('paso_combate')!r}.")
 
     def recursos(self, r, ruta):
         if not self.objeto(r, ruta):

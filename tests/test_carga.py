@@ -295,6 +295,7 @@ class TestTablaDeErrores(unittest.TestCase):
         ("alfa negativo", lambda d: d["parametros"].update(alfa=-0.5), ["ALFA_NEGATIVO"]),
         ("beta negativo", lambda d: d["parametros"].update(beta=-1), ["BETA_NEGATIVO"]),
         ("paso cero", lambda d: d["parametros"].update(paso_combate=0), ["PASO_COMBATE_NO_POSITIVO"]),
+        ("paso mayor a 1", lambda d: d["parametros"].update(paso_combate=1.5), ["PASO_COMBATE_MAYOR_A_1"]),
         ("presupuesto negativo", lambda d: d["recursos"].update(presupuesto=-100), ["PRESUPUESTO_NEGATIVO"]),
         ("presupuesto no entero", lambda d: d["recursos"].update(presupuesto=99.5), ["TIPO_INVALIDO"]),
         ("costo negativo", lambda d: d["recursos"]["helicopteros"][0].update(costo=-1),

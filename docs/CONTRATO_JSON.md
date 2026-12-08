@@ -184,7 +184,7 @@ Los helicópteros empiezan en la base (ver ❓ D-9).
 | `D0` | número | Positivo | Tiempo de referencia en S(p) = C(p) / (1 + D_T(B,p)/D0). |
 | `alfa` | número | ≥ 0 | w(e) = t(e) + α·P(e). |
 | `beta` | número | ≥ 0 | R_ef = R_base · (1 + β·z). |
-| `paso_combate` | número | Positivo | Intervalo en segundos de la actualización de combate (ver ❓ D-4). |
+| `paso_combate` | número | 0 < paso ≤ 1 | Intervalo en segundos de la actualización de combate (ver ❓ D-4). Como máximo 1 s: un soldado ataca a lo sumo una vez por actualización y la infantería ataca 1 vez/s, así que un paso mayor perdería ataques. |
 
 **No van en el JSON** (son constantes del enunciado, §6): duración máxima de 300 s, capacidad de 3
 soldados por torre, tabla de unidades defensivas, tabla del convoy, máximo de 4 soldados por
@@ -367,6 +367,7 @@ corta antes en los casos de la fase 1 y cuando una fase depende de otra (§8.3).
 | `ALFA_NEGATIVO` | `alfa < 0`. | `alfa no puede ser negativo; se recibió {valor}.` |
 | `BETA_NEGATIVO` | `beta < 0`. | `beta no puede ser negativo; se recibió {valor}.` |
 | `PASO_COMBATE_NO_POSITIVO` | `paso_combate <= 0`. | `paso_combate debe ser positivo; se recibió {valor}.` |
+| `PASO_COMBATE_MAYOR_A_1` | `paso_combate > 1`. | `paso_combate no puede superar 1 s (la frecuencia máxima es 1 ataque/s); se recibió {valor}.` |
 | `PRESUPUESTO_NEGATIVO` | `presupuesto < 0`. | `El presupuesto inicial no puede ser negativo; se recibió {valor}.` |
 | `COSTO_HELICOPTERO_INVALIDO` | `costo` no es entero o es `< 0`. | `El costo del helicóptero '{id}' debe ser un entero no negativo; se recibió {valor}.` |
 | `USOS_HELICOPTERO_INVALIDOS` | `usos_max` no es entero o es `<= 0`. | `Los usos máximos del helicóptero '{id}' deben ser un entero positivo; se recibió {valor}.` |
