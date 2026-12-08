@@ -51,3 +51,10 @@ EPSILON_TIEMPO = 1e-9
 
 # Bridges (section 8): each motorbike that finishes crossing removes this much strength.
 DESGASTE_MOTO_PUENTE = 1
+
+# ----- Soldier transport (Yeferson: D3, D4) ----------------------------------
+
+# Soldiers per ground operation (section 7) and per helicopter flight (section 9).
+MAX_SOLDADOS_PIE = 1
+MAX_SOLDADOS_MOTO = 2
+MAX_SOLDADOS_HELICOPTERO = 4

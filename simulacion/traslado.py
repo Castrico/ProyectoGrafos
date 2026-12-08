@@ -20,6 +20,7 @@ its public API (motor.eventos.programar, motor.puentes.*, motor.colocar/retirar_
 """
 
 from algoritmos.dijkstra import dijkstra
+from dominio.constantes import MAX_SOLDADOS_MOTO, MAX_SOLDADOS_PIE
 from dominio.identificadores import GeneradorIds
 from dominio.resultado import Resultado
 from dominio.soldado import DETENIDO, EN_CAMINO, EN_POSICION
@@ -27,7 +28,7 @@ from grafos.grafo_elevado import MOTO, PIE, GrafoElevado
 from simulacion.bitacora import EventoBitacora
 from simulacion.reloj import PRIORIDAD_LLEGADA
 
-MAX_POR_MEDIO = {PIE: 1, MOTO: 2}
+MAX_POR_MEDIO = {PIE: MAX_SOLDADOS_PIE, MOTO: MAX_SOLDADOS_MOTO}
 NOMBRE_MEDIO = {PIE: "a pie", MOTO: "en moto"}
 
 # Trip states.
