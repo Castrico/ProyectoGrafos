@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "nombre": "Ejemplo minimo (docs/CONTRATO_JSON.md, seccion 7)",
+  "parametros": { "K": 2, "D0": 30, "alfa": 1.0, "beta": 0.05, "paso_combate": 0.1 },
+  "recursos": {
+    "presupuesto": 1200,
+    "helicopteros": [ { "id": "H-1", "velocidad": 10, "costo": 150, "usos_max": 2 } ]
+  },
+  "convoy": { "tanques": 1, "camiones": 1, "robots": 2 },
+  "grafo_elevado": {
+    "vertices": [
+      { "id": "B",  "x": 10, "y": 10, "tipo": "base" },
+      { "id": "T1", "x": 35, "y": 20, "tipo": "candidato", "radio_vigilancia": 16, "altura_z": 5 },
+      { "id": "T2", "x": 50, "y": 40, "tipo": "candidato", "radio_vigilancia": 12, "altura_z": 0 },
+      { "id": "X1", "x": 50, "y": 25, "tipo": "transito" },
+      { "id": "H1", "x": 10, "y": 40, "tipo": "helipuerto" }
+    ],
+    "aristas": [
+      { "id": "e1", "u": "B",  "v": "T1", "tiempo_pie": 20, "tiempo_moto": 8 },
+      { "id": "e2", "u": "B",  "v": "H1", "tiempo_pie": 25 },
+      { "id": "e3", "u": "T1", "v": "X1", "tiempo_pie": 15, "tiempo_moto": 6,
+        "es_puente": true, "resistencia_max": 3,
+        "tiempo_reconstruccion": 30, "personas_reconstruccion": 2 },
+      { "id": "e4", "u": "X1", "v": "T2", "tiempo_pie": 18, "tiempo_moto": 7 },
+      { "id": "e5", "u": "H1", "v": "T2", "tiempo_pie": 22, "tiempo_moto": 9 }
+    ]
+  },
+  "grafo_laberinto": {
+    "vertices": [
+      { "id": "M1", "x": 0,  "y": 25 },
+      { "id": "M2", "x": 25, "y": 25 },
+      { "id": "M3", "x": 45, "y": 25 },
+      { "id": "M4", "x": 70, "y": 25 },
+      { "id": "M5", "x": 45, "y": 45 }
+    ],
+    "entrada": "M1",
+    "salida": "M4",
+    "corredores": [
+      { "id": "c1", "u": "M1", "v": "M2", "longitud": 25, "velocidad": 5 },
+      { "id": "c2", "u": "M2", "v": "M3", "longitud": 20, "velocidad": 4 },
+      { "id": "c3", "u": "M3", "v": "M4", "longitud": 25, "velocidad": 5 },
+      { "id": "c4", "u": "M2", "v": "M5", "longitud": 28, "velocidad": 7 },
+      { "id": "c5", "u": "M5", "v": "M4", "longitud": 33, "velocidad": 5.5 }
+    ]
+  }
+}

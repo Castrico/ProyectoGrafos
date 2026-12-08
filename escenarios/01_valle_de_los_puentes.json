@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "nombre": "Valle de los puentes",
+  "parametros": { "K": 4, "D0": 40, "alfa": 1.0, "beta": 0.05, "paso_combate": 0.1 },
+  "recursos": {
+    "presupuesto": 2000,
+    "helicopteros": [
+      { "id": "H-1", "velocidad": 8, "costo": 200, "usos_max": 2 },
+      { "id": "H-2", "velocidad": 5, "costo": 100, "usos_max": 3 }
+    ]
+  },
+  "convoy": { "tanques": 2, "camiones": 2, "robots": 3 },
+  "grafo_elevado": {
+    "vertices": [
+      { "id": "B",  "x": 10, "y": 80, "tipo": "base" },
+      { "id": "P1", "x": 25, "y": 42, "tipo": "candidato", "radio_vigilancia": 15, "altura_z": 6 },
+      { "id": "P2", "x": 50, "y": 45, "tipo": "candidato", "radio_vigilancia": 15, "altura_z": 8 },
+      { "id": "P3", "x": 50, "y": 75, "tipo": "candidato", "radio_vigilancia": 14, "altura_z": 4 },
+      { "id": "P4", "x": 72, "y": 40, "tipo": "candidato", "radio_vigilancia": 14, "altura_z": 5 },
+      { "id": "P5", "x": 88, "y": 58, "tipo": "candidato", "radio_vigilancia": 12, "altura_z": 3 },
+      { "id": "P6", "x": 50, "y": 22, "tipo": "candidato", "radio_vigilancia": 10, "altura_z": 2 },
+      { "id": "X1", "x": 35, "y": 80, "tipo": "transito" },
+      { "id": "X2", "x": 65, "y": 85, "tipo": "transito" },
+      { "id": "X3", "x": 80, "y": 75, "tipo": "transito" },
+      { "id": "H1", "x": 90, "y": 85, "tipo": "helipuerto" }
+    ],
+    "aristas": [
+      { "id": "e01", "u": "B",  "v": "X1", "tiempo_pie": 15, "tiempo_moto": 6 },
+      { "id": "e02", "u": "X1", "v": "P3", "tiempo_pie": 18, "tiempo_moto": 7 },
+      { "id": "e03", "u": "B",  "v": "P1", "tiempo_pie": 30, "tiempo_moto": 12 },
+      { "id": "e04", "u": "P1", "v": "P2", "tiempo_pie": 28, "tiempo_moto": 10,
+        "es_puente": true, "resistencia_max": 2, "tiempo_reconstruccion": 25, "personas_reconstruccion": 2 },
+      { "id": "e05", "u": "P3", "v": "P2", "tiempo_pie": 30, "tiempo_moto": 11 },
+      { "id": "e06", "u": "P3", "v": "X2", "tiempo_pie": 16, "tiempo_moto": 6 },
+      { "id": "e07", "u": "X2", "v": "X3", "tiempo_pie": 14, "tiempo_moto": 5,
+        "es_puente": true, "resistencia_max": 3, "tiempo_reconstruccion": 20, "personas_reconstruccion": 2 },
+      { "id": "e08", "u": "X3", "v": "P5", "tiempo_pie": 18, "tiempo_moto": 7 },
+      { "id": "e09", "u": "X3", "v": "H1", "tiempo_pie": 12 },
+      { "id": "e10", "u": "P2", "v": "P4", "tiempo_pie": 22, "tiempo_moto": 8,
+        "es_puente": true, "resistencia_max": 2, "tiempo_reconstruccion": 30, "personas_reconstruccion": 3 },
+      { "id": "e11", "u": "P4", "v": "P5", "tiempo_pie": 20, "tiempo_moto": 8 },
+      { "id": "e12", "u": "P2", "v": "P6", "tiempo_pie": 25, "tiempo_moto": 9 }
+    ]
+  },
+  "grafo_laberinto": {
+    "vertices": [
+      { "id": "M01", "x": 0,   "y": 50 },
+      { "id": "M02", "x": 20,  "y": 50 },
+      { "id": "M03", "x": 40,  "y": 35 },
+      { "id": "M04", "x": 40,  "y": 65 },
+      { "id": "M05", "x": 60,  "y": 35 },
+      { "id": "M06", "x": 60,  "y": 65 },
+      { "id": "M07", "x": 80,  "y": 50 },
+      { "id": "M08", "x": 100, "y": 50 },
+      { "id": "M09", "x": 50,  "y": 85 },
+      { "id": "M10", "x": 50,  "y": 15 }
+    ],
+    "entrada": "M01",
+    "salida": "M08",
+    "corredores": [
+      { "id": "c01", "u": "M01", "v": "M02", "longitud": 20, "velocidad": 1.2 },
+      { "id": "c02", "u": "M02", "v": "M03", "longitud": 25, "velocidad": 1.0 },
+      { "id": "c03", "u": "M02", "v": "M04", "longitud": 25, "velocidad": 1.0 },
+      { "id": "c04", "u": "M03", "v": "M05", "longitud": 20, "velocidad": 1.0 },
+      { "id": "c05", "u": "M04", "v": "M06", "longitud": 20, "velocidad": 1.0 },
+      { "id": "c06", "u": "M05", "v": "M07", "longitud": 25, "velocidad": 1.0 },
+      { "id": "c07", "u": "M06", "v": "M07", "longitud": 25, "velocidad": 1.0 },
+      { "id": "c08", "u": "M07", "v": "M08", "longitud": 20, "velocidad": 1.2 },
+      { "id": "c09", "u": "M03", "v": "M10", "longitud": 22, "velocidad": 0.8 },
+      { "id": "c10", "u": "M10", "v": "M05", "longitud": 22, "velocidad": 0.8 },
+      { "id": "c11", "u": "M04", "v": "M09", "longitud": 22, "velocidad": 0.8 },
+      { "id": "c12", "u": "M09", "v": "M06", "longitud": 22, "velocidad": 0.8 }
+    ]
+  }
+}

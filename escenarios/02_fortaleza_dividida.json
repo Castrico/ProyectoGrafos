@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "nombre": "Fortaleza dividida",
+  "parametros": { "K": 5, "D0": 30, "alfa": 1.5, "beta": 0.05, "paso_combate": 0.1 },
+  "recursos": {
+    "presupuesto": 1500,
+    "helicopteros": [
+      { "id": "H-A", "velocidad": 6,  "costo": 0,   "usos_max": 1 },
+      { "id": "H-B", "velocidad": 10, "costo": 250, "usos_max": 2 }
+    ]
+  },
+  "convoy": { "tanques": 3, "camiones": 2, "robots": 4 },
+  "grafo_elevado": {
+    "vertices": [
+      { "id": "B",  "x": 5,  "y": 95, "tipo": "base" },
+      { "id": "C1", "x": 15, "y": 40, "tipo": "candidato", "radio_vigilancia": 14, "altura_z": 4 },
+      { "id": "C2", "x": 45, "y": 62, "tipo": "candidato", "radio_vigilancia": 16, "altura_z": 6 },
+      { "id": "C3", "x": 75, "y": 42, "tipo": "candidato", "radio_vigilancia": 12, "altura_z": 8 },
+      { "id": "C4", "x": 75, "y": 88, "tipo": "candidato", "radio_vigilancia": 12, "altura_z": 3 },
+      { "id": "C5", "x": 45, "y": 8,  "tipo": "candidato", "radio_vigilancia": 14, "altura_z": 5 },
+      { "id": "C6", "x": 95, "y": 30, "tipo": "candidato", "radio_vigilancia": 12, "altura_z": 10 },
+      { "id": "C7", "x": 30, "y": 72, "tipo": "candidato", "radio_vigilancia": 10, "altura_z": 2 },
+      { "id": "X1", "x": 30, "y": 95, "tipo": "transito" },
+      { "id": "X2", "x": 60, "y": 95, "tipo": "transito" },
+      { "id": "H1", "x": 90, "y": 98, "tipo": "helipuerto" },
+      { "id": "H2", "x": 20, "y": 5,  "tipo": "helipuerto" }
+    ],
+    "aristas": [
+      { "id": "f01", "u": "B",  "v": "X1", "tiempo_pie": 12, "tiempo_moto": 5 },
+      { "id": "f02", "u": "X1", "v": "C7", "tiempo_pie": 14, "tiempo_moto": 6 },
+      { "id": "f03", "u": "X1", "v": "X2", "tiempo_pie": 15, "tiempo_moto": 6 },
+      { "id": "f04", "u": "X2", "v": "C4", "tiempo_pie": 12, "tiempo_moto": 5 },
+      { "id": "f05", "u": "C4", "v": "H1", "tiempo_pie": 10 },
+      { "id": "f06", "u": "C7", "v": "C2", "tiempo_pie": 16, "tiempo_moto": 7,
+        "es_puente": true, "resistencia_max": 2, "tiempo_reconstruccion": 30, "personas_reconstruccion": 2 },
+      { "id": "f07", "u": "C2", "v": "C3", "tiempo_pie": 18, "tiempo_moto": 8 },
+      { "id": "f08", "u": "B",  "v": "C1", "tiempo_pie": 30 },
+      { "id": "f09", "u": "C1", "v": "C5", "tiempo_pie": 24, "tiempo_moto": 10,
+        "es_puente": true, "resistencia_max": 1, "tiempo_reconstruccion": 40, "personas_reconstruccion": 3 },
+      { "id": "f10", "u": "C5", "v": "H2", "tiempo_pie": 10 },
+      { "id": "f11", "u": "C2", "v": "C1", "tiempo_pie": 20, "tiempo_moto": 8 }
+    ]
+  },
+  "grafo_laberinto": {
+    "vertices": [
+      { "id": "N11", "x": 0,  "y": 20 }, { "id": "N12", "x": 0,  "y": 50 }, { "id": "N13", "x": 0,  "y": 80 },
+      { "id": "N21", "x": 30, "y": 20 }, { "id": "N22", "x": 30, "y": 50 }, { "id": "N23", "x": 30, "y": 80 },
+      { "id": "N31", "x": 60, "y": 20 }, { "id": "N32", "x": 60, "y": 50 }, { "id": "N33", "x": 60, "y": 80 },
+      { "id": "N41", "x": 90, "y": 20 }, { "id": "N42", "x": 90, "y": 50 }, { "id": "N43", "x": 90, "y": 80 }
+    ],
+    "entrada": "N12",
+    "salida": "N42",
+    "corredores": [
+      { "id": "h11", "u": "N11", "v": "N21", "longitud": 30, "velocidad": 1.5 },
+      { "id": "h12", "u": "N12", "v": "N22", "longitud": 30, "velocidad": 1.0 },
+      { "id": "h13", "u": "N13", "v": "N23", "longitud": 30, "velocidad": 1.5 },
+      { "id": "h21", "u": "N21", "v": "N31", "longitud": 30, "velocidad": 1.5 },
+      { "id": "h22", "u": "N22", "v": "N32", "longitud": 30, "velocidad": 1.0 },
+      { "id": "h23", "u": "N23", "v": "N33", "longitud": 30, "velocidad": 1.5 },
+      { "id": "h31", "u": "N31", "v": "N41", "longitud": 30, "velocidad": 1.5 },
+      { "id": "h32", "u": "N32", "v": "N42", "longitud": 30, "velocidad": 1.0 },
+      { "id": "h33", "u": "N33", "v": "N43", "longitud": 30, "velocidad": 1.5 },
+      { "id": "v11", "u": "N11", "v": "N12", "longitud": 30, "velocidad": 1.2 },
+      { "id": "v12", "u": "N12", "v": "N13", "longitud": 30, "velocidad": 1.2 },
+      { "id": "v21", "u": "N21", "v": "N22", "longitud": 30, "velocidad": 1.2 },
+      { "id": "v22", "u": "N22", "v": "N23", "longitud": 30, "velocidad": 1.2 },
+      { "id": "v31", "u": "N31", "v": "N32", "longitud": 30, "velocidad": 1.2 },
+      { "id": "v32", "u": "N32", "v": "N33", "longitud": 30, "velocidad": 1.2 },
+      { "id": "v41", "u": "N41", "v": "N42", "longitud": 30, "velocidad": 1.2 },
+      { "id": "v42", "u": "N42", "v": "N43", "longitud": 30, "velocidad": 1.2 }
+    ]
+  }
+}
