@@ -7,8 +7,9 @@ transporte de soldados y combate contra un convoy, con interfaz gráfica en Pyga
 
 Integrantes: Samuel y Yeferson Castro.
 
-> **Estado:** estructura inicial (tarea A1). La organización de carpetas es una **propuesta
-> pendiente de aprobación por ambos integrantes**.
+> **Estado:** juego completo. Incluye carga JSON validada, MST, selección de torres, convoy
+> reactivo, combate, puentes dinámicos, traslados a pie y en moto, helicópteros, presupuesto e
+> interfaz Pygame. Hay dos escenarios de ejemplo en `escenarios/`.
 
 ## Requisitos
 
@@ -36,14 +37,18 @@ pip install -r requirements.txt
 
 ## Ejecución
 
-La aplicación se iniciará con:
-
 ```bash
 python main.py
 ```
 
-> `main.py` se agregará con la tarea E1 (esqueleto Pygame). El escenario JSON se elige desde la
-> interfaz; no hay rutas de entrada fijas.
+El escenario JSON se elige desde la interfaz (botón **Cargar** o tecla **L**); no hay rutas de
+entrada fijas. También se puede pasar uno al iniciar:
+
+```bash
+python main.py escenarios/01_valle_de_los_puentes.json
+```
+
+Las instrucciones de juego están en el [manual de usuario](docs/MANUAL_USUARIO.md).
 
 ## Pruebas
 
@@ -83,3 +88,7 @@ docs/         Statement, team plan, JSON contract, AI usage report, manuals
 - [Plan de trabajo del equipo](docs/PLAN_EQUIPO.md)
 - [Contrato JSON del escenario](docs/CONTRATO_JSON.md) (tarea A3)
 - [Reporte de uso de IA](docs/USO_IA.md)
+- [Manual de usuario](docs/MANUAL_USUARIO.md)
+- [Manual técnico – parte de Samuel](docs/MANUAL_TECNICO_SAMUEL.md)
+- [Manual técnico – parte de Yeferson](docs/MANUAL_TECNICO_YEFERSON.md) (incluye complejidad)
+- [Escenarios de prueba](docs/ESCENARIOS.md)
