@@ -107,6 +107,32 @@ class VistaMaquina:
 
 
 @dataclass(frozen=True)
+class VistaIteracion:
+    """One greedy step of the tower selection (B5) for the scores panel."""
+
+    numero: int
+    elegido: str               # None when the selection stops
+    motivo: str
+    puntajes: tuple            # ((candidate, S, C, D_T), ...) sorted by candidate id
+
+
+@dataclass(frozen=True)
+class VistaPlanificacion:
+    """MST + tower selection results, fixed once planned."""
+
+    iteraciones: tuple         # VistaIteracion
+    candidatos: tuple          # every candidate of the base component, sorted
+    fuera_componente: tuple    # candidates outside the base component (never eligible)
+    vigila: tuple              # ((candidate, (corridor ids...)), ...)
+    torres: tuple
+    peso_mst: float
+    aristas_mst: int
+    cobertura: float           # percentage of G_M length watched
+    K: int
+    D0: float
+
+
+@dataclass(frozen=True)
 class VistaEscenario:
     nombre: str
     tiempo: float
@@ -127,6 +153,7 @@ class VistaEscenario:
     maquinas: tuple
     presupuesto: dict
     resultado: object
+    planificacion: VistaPlanificacion = None
 
 
 # ----- facade --------------------------------------------------------------------------
@@ -151,6 +178,7 @@ class Escenario:
         self.ocupacion = None
         self.traslados = None
         self.vuelos = None
+        self._vista_plan = None
         self.bitacora = []
 
     # ----- creation -------------------------------------------------------------
@@ -200,6 +228,7 @@ class Escenario:
         self.vuelos = GestorHelicopteros(self.ge, self.motor, self.soldados, self.helicopteros,
                                          self.ocupacion, self.presupuesto, self.personal)
         fuera = sorted(set(self.ge.candidatos()) - set(self.arbol.vertices))
+        self._vista_plan = self._crear_vista_plan(fuera)
         self._anotar(0.0, "planificacion",
                      f"Árbol de expansión mínima desde {self.ge.base}: {len(self.arbol.aristas)} "
                      f"conexiones, peso total {self.arbol.peso_total:.2f} s a pie."
@@ -366,9 +395,31 @@ class Escenario:
             maquinas=tuple(VistaMaquina(m.id, m.tipo, m.resistencia, m.resistencia_max, m.viva)
                            for m in maquinas),
             presupuesto=self.presupuesto.saldos(), resultado=self.resultado(),
+            planificacion=self._vista_plan,
         )
 
     # ----- helpers --------------------------------------------------------------
+
+    def _crear_vista_plan(self, fuera):
+        """Copy the MST and greedy trace into frozen data (computed once: it never changes)."""
+        sel = self.seleccion
+        iteraciones = tuple(
+            VistaIteracion(it.numero, it.elegido, it.motivo,
+                           tuple((p, s, c, d) for p, (s, c, d) in sorted(it.puntajes.items())))
+            for it in sel.traza)
+        candidatos = tuple(sorted(sel.vigila))
+        return VistaPlanificacion(
+            iteraciones=iteraciones,
+            candidatos=candidatos,
+            fuera_componente=tuple(fuera),
+            vigila=tuple((p, tuple(sorted(sel.vigila[p]))) for p in candidatos),
+            torres=tuple(sel.torres),
+            peso_mst=self.arbol.peso_total,
+            aristas_mst=len(self.arbol.aristas),
+            cobertura=sel.porcentaje_cobertura,
+            K=self.parametros["K"],
+            D0=self.parametros["D0"],
+        )
 
     def _xy(self, posicion, tramo, t):
         """Coordinates of a mobile: its vertex, or interpolated inside its current leg."""

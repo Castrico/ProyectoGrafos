@@ -99,6 +99,21 @@ class TestFachada(unittest.TestCase):
         self.assertEqual({c.id for c in vista.corredores if c.vigilado}, {"c2", "c4", "c5"})
         self.assertEqual([t.id for t in vista.torres], ["T1", "T2"])
 
+    def test_planning_view_for_the_scores_panel(self):
+        e = nuevo()
+        self.assertIsNone(e.vista().planificacion)
+        e.planificar()
+        plan = e.vista().planificacion
+        self.assertEqual(plan.torres, ("T1", "T2"))
+        self.assertEqual((plan.aristas_mst, plan.peso_mst), (4, 75.0))
+        primera = plan.iteraciones[0]
+        self.assertEqual(primera.elegido, "T1")
+        self.assertAlmostEqual(dict((p, s) for p, s, _, _ in primera.puntajes)["T1"], 28.8)
+        self.assertIsNone(plan.iteraciones[-1].elegido)  # stopped by K
+        self.assertEqual(dict(plan.vigila)["T1"], ("c2", "c4"))
+        with self.assertRaises(dataclasses.FrozenInstanceError):
+            plan.torres = ()
+
 
 if __name__ == "__main__":
     unittest.main()

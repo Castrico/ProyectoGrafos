@@ -634,6 +634,19 @@ siendo círculos, centra el dibujo y deja un margen. Es Python puro y tiene prue
 **Botones.** Son de "modo inmediato": cada cuadro registra las zonas que dibujó y el siguiente
 clic se compara con ellas.
 
+**Panel de puntajes (tecla S).** Muestra la planificación con datos congelados de
+`vista().planificacion` (`VistaPlanificacion` y `VistaIteracion`), que se copian una sola vez al
+planificar porque nunca cambian:
+
+- tabla candidato × iteración con S(p) y C(p);
+- D_T y corredores vigilados de cada candidato;
+- elegida resaltada en cada iteración;
+- candidatos fuera de la componente de la base;
+- motivo de cada paso.
+
+Cubre la petición del enunciado de "inspeccionar árbol mínimo y distribución propuesta" y
+"consultar resultados algorítmicos". Dibujarlo cuesta O(P · K).
+
 **Carga sin rutas fijas.** Hay tres formas:
 
 - el selector del sistema (tkinter);

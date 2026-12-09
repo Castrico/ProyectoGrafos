@@ -59,6 +59,7 @@ class Aplicacion:
         self.medio = "pie"
         self.heli = None
         self.capas = {"mst": True, "cobertura": True, "alcances": True}
+        self.ver_puntajes = False   # scores panel S(p) over the map
         self.mensaje = ("Cargue un escenario JSON para comenzar (botón 'Cargar' o tecla L).", E.TEXTO_SUAVE)
         self.lineas_extra = []      # load errors shown in the log when there is no scenario
         self.scroll_log = 0
@@ -211,7 +212,8 @@ class Aplicacion:
                 pygame.K_1: lambda: self.comprar("infanteria"),
                 pygame.K_2: lambda: self.comprar("francotirador"),
                 pygame.K_3: lambda: self.comprar("artillero"),
-                pygame.K_ESCAPE: lambda: setattr(self, "seleccion", []),
+                pygame.K_s: self.alternar_puntajes,
+                pygame.K_ESCAPE: self._escape,
                 pygame.K_PLUS: lambda: self._velocidad(1),
                 pygame.K_KP_PLUS: lambda: self._velocidad(1),
                 pygame.K_MINUS: lambda: self._velocidad(-1),
@@ -226,6 +228,8 @@ class Aplicacion:
                 if zona.rect.collidepoint(ev.pos):
                     zona.accion()
                     return
+            if self.ver_puntajes and pygame.Rect(E.MAPA).collidepoint(ev.pos):
+                return  # the panel covers the map: no orders through it
             vertice = self._vertice_en(ev.pos)
             if vertice and self.escenario and self.escenario.planificado:
                 self.clic_en_mapa(vertice)
@@ -268,6 +272,18 @@ class Aplicacion:
             return
         self.corriendo = not self.corriendo
 
+    def alternar_puntajes(self):
+        if self.escenario is None or not self.escenario.planificado:
+            self.mensaje = ("Planifique primero (P) para ver los puntajes S(p).", E.AVISO)
+            return
+        self.ver_puntajes = not self.ver_puntajes
+
+    def _escape(self):
+        if self.ver_puntajes:
+            self.ver_puntajes = False
+        else:
+            self.seleccion = []
+
     def _capa(self, nombre):
         self.capas[nombre] = not self.capas[nombre]
 
@@ -291,6 +307,8 @@ class Aplicacion:
             dibujar_mapa(sup, self.fuentes, vista, self.tr, self.capas, self.seleccion,
                          self.ruta_previa(), self.hover)
             self._leyenda(vista)
+            if self.ver_puntajes and vista.planificacion is not None:
+                self._puntajes(vista.planificacion)
         else:
             pygame.draw.rect(sup, E.FONDO_MAPA, E.MAPA)
             self._texto("Sin escenario cargado", (E.MAPA[2] // 2, E.MAPA[1] + E.MAPA[3] // 2),
@@ -335,6 +353,7 @@ class Aplicacion:
             ("MST (M)", lambda: self._capa("mst"), hay, self.capas["mst"], 84),
             ("Cobertura (C)", lambda: self._capa("cobertura"), hay, self.capas["cobertura"], 116),
             ("Alcances (A)", lambda: self._capa("alcances"), hay, self.capas["alcances"], 108),
+            ("Puntajes (S)", self.alternar_puntajes, plan, self.ver_puntajes, 108),
         ):
             self._boton((x, 8, ancho, 28), texto, accion, activo, resaltado)
             x += ancho + 6
@@ -436,6 +455,74 @@ class Aplicacion:
             self._texto(f"(rueda del ratón: {self.scroll_soldados + 1}-"
                         f"{min(len(soldados), self.scroll_soldados + filas_max)} de {len(soldados)})",
                         (x, py + ph - 18), "chica", E.TEXTO_SUAVE)
+
+    def _puntajes(self, plan):
+        """Scores panel (B5): S(p) of every candidate at every greedy iteration, the chosen
+        tower of each step and why. Read-only data from vista().planificacion."""
+        sup = self.pantalla
+        area = pygame.Rect(E.MAPA).inflate(-16, -16)
+        pygame.draw.rect(sup, E.FONDO_PANEL, area, border_radius=8)
+        pygame.draw.rect(sup, E.BORDE, area, 2, border_radius=8)
+        x, y = area.x + 14, area.y + 10
+        self._texto("Planificación: árbol mínimo y selección voraz de torres", (x, y), "titulo")
+        self._boton((area.right - 112, area.y + 8, 100, 24), "Cerrar (S)", self.alternar_puntajes)
+        y += 28
+        self._texto(f"MST desde la base: {plan.aristas_mst} conexiones, peso total {plan.peso_mst:.2f} s a pie.   "
+                    f"K = {plan.K}, D0 = {plan.D0:g}.   S(p) = C(p) / (1 + D_T / D0)", (x, y), "chica", E.TEXTO_SUAVE)
+        y += 22
+
+        # table: candidate | D_T | watched corridors | one column per iteration
+        iteraciones = plan.iteraciones
+        d_t, vigila = {}, dict(plan.vigila)
+        for it in iteraciones:
+            for p, _, _, d in it.puntajes:
+                d_t.setdefault(p, d)
+        eleccion = {it.elegido: it.numero for it in iteraciones if it.elegido}
+        col_it = max(70, min(110, (area.w - 330) // max(1, len(iteraciones))))
+        cabecera = [("Candidato", 0), ("D_T", 80), ("Vigila", 140)]
+        for i, it in enumerate(iteraciones):
+            cabecera.append((f"Iter. {it.numero}", 320 + i * col_it))
+        for texto, dx in cabecera:
+            self._texto(texto, (x + dx, y), "normal", E.TEXTO)
+        y += 20
+        pygame.draw.line(sup, E.BORDE, (x, y), (area.right - 14, y))
+        y += 4
+        alto = 19
+        for p in plan.candidatos:
+            color = E.OK if p in eleccion else E.TEXTO
+            self._texto(p + ("  (torre)" if p in eleccion else ""), (x, y), "chica", color)
+            self._texto(f"{d_t.get(p, 0):.1f}", (x + 80, y), "chica", E.TEXTO_SUAVE)
+            self._texto(", ".join(vigila.get(p, ())) or "-", (x + 140, y), "chica", E.TEXTO_SUAVE)
+            for i, it in enumerate(iteraciones):
+                cx = x + 320 + i * col_it
+                fila = next((f for f in it.puntajes if f[0] == p), None)
+                if it.elegido == p:
+                    pygame.draw.rect(sup, E.BOTON_ACTIVO, (cx - 4, y - 2, col_it - 6, alto - 1), border_radius=3)
+                    texto = f"{fila[1]:.2f} (C {fila[2]:g})" if fila else "elegida"
+                    self._texto(texto, (cx, y), "chica", (255, 255, 255))
+                elif fila is not None:
+                    s, c = fila[1], fila[2]
+                    self._texto(f"{s:.2f} (C {c:g})", (cx, y), "chica", E.TEXTO if s > 0 else E.TEXTO_SUAVE)
+                elif p in eleccion and it.numero > eleccion[p]:
+                    self._texto("elegida", (cx, y), "chica", E.TEXTO_SUAVE)
+            y += alto
+        if plan.fuera_componente:
+            y += 4
+            self._texto(f"Fuera de la componente de la base (no elegibles): {', '.join(plan.fuera_componente)}",
+                        (x, y), "chica", E.AVISO)
+            y += alto
+        y += 8
+        self._texto(f"Torres elegidas: {', '.join(plan.torres) or 'ninguna'};  cobertura {plan.cobertura:.1f}% "
+                    f"de la longitud de G_M.", (x, y), "normal", E.OK)
+        y += 24
+        self._texto("Por qué en cada iteración:", (x, y), "normal")
+        y += 20
+        for it in iteraciones:
+            for j, linea in enumerate(partir_texto(f"{it.numero}. {it.motivo}", 125)):
+                if y > area.bottom - 18:
+                    return
+                self._texto(linea if j == 0 else "   " + linea, (x, y), "chica", E.CATEGORIA["planificacion"])
+                y += 16
 
     def _bitacora(self):
         bx, by, bw, bh = E.BITACORA

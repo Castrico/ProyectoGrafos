@@ -100,6 +100,10 @@ python main.py escenarios/01_valle_de_los_puentes.json
    - **+** y **−** cambian la velocidad (×0,5 a ×8).
    - Puede comprar y dar órdenes con el juego en pausa o en marcha.
 6. **Capas:** **M** muestra u oculta el MST, **C** la cobertura y **A** los alcances.
+   **Puntajes (S)** abre, sobre el mapa, la tabla de la planificación:
+   - D_T y corredores vigilados de cada candidato;
+   - S(p) y C(p) de cada candidato en cada iteración, con la torre elegida resaltada;
+   - los candidatos fuera de la componente de la base y el motivo de cada elección.
 7. **Bitácora:** use la rueda del ratón sobre ella para leer eventos anteriores. Cada línea
    explica qué pasó y por qué, por ejemplo:
    - por qué el convoy eligió un corredor (t, P y w de cada opción);
@@ -119,6 +123,7 @@ python main.py escenarios/01_valle_de_los_puentes.json
 | + / − | Velocidad de la simulación |
 | 1 / 2 / 3 | Comprar infantería / francotirador / artillero |
 | M / C / A | Capas: MST / cobertura / alcances |
+| S | Panel de puntajes S(p) de la selección de torres (Esc también lo cierra) |
 | Esc / clic derecho | Limpiar la selección |
 
 ## 5. Escribir sus propios escenarios
