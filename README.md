@@ -58,7 +58,7 @@ Las pruebas usan `unittest` y no necesitan Pygame:
 python -m unittest discover -s tests -v
 ```
 
-## Estructura del proyecto (propuesta A1)
+## Estructura del proyecto
 
 ```
 dominio/      Domain entities and constants (no pygame)
@@ -87,8 +87,7 @@ docs/         Statement, team plan, JSON contract, AI usage report, manuals
 - [Enunciado](docs/ProyectoGrafos.pdf)
 - [Plan de trabajo del equipo](docs/PLAN_EQUIPO.md)
 - [Contrato JSON del escenario](docs/CONTRATO_JSON.md) (tarea A3)
-- [Reporte de uso de IA](docs/USO_IA.md)
 - [Manual de usuario](docs/MANUAL_USUARIO.md)
-- [Manual técnico – parte de Samuel](docs/MANUAL_TECNICO_SAMUEL.md)
-- [Manual técnico – parte de Yeferson](docs/MANUAL_TECNICO_YEFERSON.md) (incluye complejidad)
+- [Manual técnico](docs/MANUAL_TECNICO.md) (modelo de dominio, grafos, responsabilidades, JSON,
+  algoritmos, invariantes, decisiones, complejidad y reporte de uso de IA)
 - [Escenarios de prueba](docs/ESCENARIOS.md)

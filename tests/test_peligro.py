@@ -1,4 +1,4 @@
-"""Tests for D(q), P(e) and w(e) (task C2). Values checked by hand in docs/MANUAL_TECNICO_SAMUEL.md."""
+"""Tests for D(q), P(e) and w(e) (task C2). Values checked by hand in docs/MANUAL_TECNICO.md."""
 
 import unittest
 

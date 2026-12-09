@@ -142,7 +142,7 @@ posiciones directamente.
      `posicion`: deben ser cero.
    - Buscar `import pygame` fuera de `gui/`: debe ser cero.
 6. **Reporte de uso de IA (sección 14):** cada integrante registra qué herramienta usó, para qué
-   tareas y qué revisó o corrigió. Conviene llevarlo al día en `docs/USO_IA.md` en vez de
+   tareas y qué revisó o corrigió. Conviene llevarlo al día en `docs/MANUAL_TECNICO.md` (sección "Reporte de uso de inteligencia artificial") en vez de
    reconstruirlo al final.
 7. **Sustentación:** con dos integrantes, cada uno será preguntado por la mitad del otro. Ambos
    deben poder explicar MST, Dijkstra con w(e), la selección de torres, la navegación del convoy y
